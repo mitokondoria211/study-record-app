@@ -1,0 +1,115 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "records": [
+    {
+      "id": "1",
+      "title": "React Routerを学習",
+      "category": "react",
+      "studyTime": 60,
+      "studyDate": "2026-07-31",
+      "understanding": 4,
+      "status": "DONE",
+      "memo": "ルーティングの基本を学んだ"
+    },
+    {
+      "id": "2",
+      "title": "Zodのバリデーション",
+      "category": "typescript",
+      "studyTime": 45,
+      "studyDate": "2026-07-30",
+      "understanding": 3,
+      "status": "REVIEW",
+      "memo": "refineを復習する"
+    },
+    {
+      "title": "hokkaido",
+      "category": "java",
+      "studyTime": 120,
+      "studyDate": "2026-08-03",
+      "understanding": 1,
+      "memo": "eeee",
+      "status": "DONE",
+      "id": "lQINLdV"
+    },
+    {
+      "title": "postgresについて学んだ",
+      "category": "database",
+      "studyTime": 30,
+      "studyDate": "2026-08-04",
+      "understanding": 3,
+      "memo": "springbootで開発しているときに使った",
+      "status": "STUDY",
+      "id": "1oGENSX"
+    },
+    {
+      "title": "Reactのselectのイベント処理",
+      "category": "react",
+      "studyTime": 120,
+      "studyDate": "2026-08-05",
+      "understanding": 3,
+      "memo": "selectのイベント処理を追加",
+      "status": "STUDY",
+      "id": "TC1QnYx"
+    },
+    {
+      "title": "gggggg",
+      "category": "typescript",
+      "studyTime": 111,
+      "studyDate": "2026-08-05",
+      "understanding": 1,
+      "memo": "222",
+      "status": "STUDY",
+      "id": "IarYgU4"
+    },
+    {
+      "title": "fggg",
+      "category": "react",
+      "studyTime": 111,
+      "studyDate": "2026-07-30",
+      "understanding": 1,
+      "memo": "222",
+      "status": "STUDY",
+      "id": "jJrxWaT"
+    },
+    {
+      "title": "eee",
+      "category": "typescript",
+      "studyTime": 111,
+      "studyDate": "2026-07-30",
+      "understanding": 1,
+      "memo": "eee",
+      "status": "STUDY",
+      "id": "TGbHR9l"
+    },
+    {
+      "title": "cccc",
+      "category": "react",
+      "studyTime": 120,
+      "studyDate": "2026-08-06",
+      "understanding": 2,
+      "memo": "222",
+      "status": "STUDY",
+      "id": "inb0xQt"
+    },
+    {
+      "title": "eeee",
+      "category": "typescript",
+      "studyTime": 120,
+      "studyDate": "2026-08-05",
+      "understanding": 3,
+      "memo": "",
+      "status": "STUDY",
+      "id": "wccvtdc"
+    },
+    {
+      "title": "ｆｆｆｆ",
+      "category": "typescript",
+      "studyTime": 123,
+      "studyDate": "2026-08-12",
+      "understanding": 2,
+      "memo": "eee",
+      "status": "REVIEW",
+      "id": "0zLT3wi"
+    }
+  ]
+}
