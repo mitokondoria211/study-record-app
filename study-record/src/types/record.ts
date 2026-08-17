@@ -14,7 +14,13 @@ export type StudyRecord = {
 export type RecordSearchParams = {
   title?: string;
   category?: Category;
-  status?: string;
-  sort?: string;
-  order?: string;
+  status?: "STUDY" | "DONE" | "REVIEW";
+  sort?: "studyDate" | "studyTime";
+  order?: "asc" | "desc";
+};
+
+export const recordStatusLabels: Record<string, string> = {
+  STUDY: "勉強中",
+  DONE: "完了",
+  REVIEW: "復習",
 };

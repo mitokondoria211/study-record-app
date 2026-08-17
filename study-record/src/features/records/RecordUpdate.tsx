@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from "../../components/ui/card";
 import { Label } from "../../components/ui/label";
-import { useDetailRecord } from "./hooks/useRecord";
+import { useDetailRecord, useUpdateRecord } from "./hooks/useRecord";
 import { useParams } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -17,7 +17,6 @@ import {
 } from "../../lib/validations/record";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { update } from "../api/recordApi";
 import {
   Select,
   SelectContent,
@@ -65,6 +64,8 @@ const RecordUpdatePage = () => {
         },
   });
 
+  const updateMutation = useUpdateRecord();
+
   if (!recordId) return <p>IDがありません</p>;
 
   const items = [
@@ -83,14 +84,17 @@ const RecordUpdatePage = () => {
   ];
 
   const onSubmit = async (data: RecordInput) => {
-    console.log(data);
-    try {
-      await update(recordId, data);
-      toast.success("更新に成功しました");
-      reset();
-    } catch {
-      toast.error("更新に失敗しました");
-    }
+    updateMutation.mutate(
+      { id: recordId, data },
+      {
+        onSuccess: () => {
+          toast.success("更新に成功しました");
+          reset();
+        },
+
+        onError: () => toast.error("更新に失敗しました"),
+      },
+    );
   };
   return (
     <div>
@@ -111,7 +115,6 @@ const RecordUpdatePage = () => {
                     id="title"
                     type="text"
                     placeholder="タイトル"
-                    value={record?.title}
                     {...register("title")}
                     required
                   />

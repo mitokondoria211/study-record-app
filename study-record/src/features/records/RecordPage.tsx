@@ -24,9 +24,10 @@ import {
   type RecordInput,
 } from "../../lib/validations/record";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { create } from "../api/recordApi";
+
 import { Input } from "../../components/ui/input";
 import { toast } from "sonner";
+import { useCreateRecord } from "./hooks/useRecord";
 const RecordPage = () => {
   const {
     control,
@@ -53,15 +54,18 @@ const RecordPage = () => {
     { label: "復習", value: "REVIEW" },
   ];
 
+  const createMutation = useCreateRecord();
+
   const onSubmit = async (data: RecordInput) => {
-    console.log(data);
-    try {
-      await create(data);
-      toast.success("登録に成功しました");
-      reset();
-    } catch {
-      toast.error("登録に失敗しました");
-    }
+    createMutation.mutate(data, {
+      onSuccess: () => {
+        toast.success("登録に成功しました");
+        reset();
+      },
+      onError: () => {
+        toast.error("登録に失敗しました");
+      },
+    });
   };
   return (
     <div>

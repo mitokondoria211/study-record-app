@@ -19,13 +19,7 @@ export const categoryLabels: Record<Category, string> = {
   "spring-boot": "Spring Boot",
   database: "データベース",
 };
-export const categoryStringLabels: Record<string, string> = {
-  java: "Java",
-  typescript: "TypeScript",
-  react: "React",
-  "spring-boot": "Spring Boot",
-  database: "データベース",
-};
+
 
 export const categoryItems = categoryValues.map((value) => ({
   value,
