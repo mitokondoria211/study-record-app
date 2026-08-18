@@ -18,17 +18,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/select";
-import { categoryItems, type Category } from "../../lib/validations/record";
+import {
+  categoryItems,
+  statusItems,
+  type Category,
+  type RecordStatus,
+} from "../../lib/validations/record";
 import { Label } from "../../components/ui/label";
 
-const statusItems = [
-  // { label: "ステータスを入力してください", value: null },
-  { label: "勉強中", value: "STUDY" },
-  { label: "完了", value: "DONE" },
-  { label: "復習", value: "REVIEW" },
-];
 const sortItems = [
-  // { label: "ステータスを入力してください", value: null },
   { label: "学習日でソート", value: "studyDate" },
   { label: "学習時間ソート", value: "studyTime" },
 ];
@@ -36,38 +34,38 @@ const sortItems = [
 const RecordListPage = () => {
   const [title, setTitle] = useState("");
   const debouncedTitle = useDebounce(title, 500);
-  const [params, setParams] = useState<RecordSearchParams>({ title: "" });
+  const [searchParams, setSearchParams] = useState<RecordSearchParams>({
+    title: "",
+  });
 
   const {
     data: records,
     isPending,
     isError,
     error,
-  } = useRecords({ ...params, title: debouncedTitle });
+  } = useRecords({ ...searchParams, title: debouncedTitle });
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value);
   };
 
   const handleCategorySelectChange = (value: Category | null) => {
     if (!value) return;
-    setParams((prev) => ({
-      ...prev,
+    setSearchParams((previousParams) => ({
+      ...previousParams,
       category: value,
     }));
   };
-  const handleStatusSelectChange = (
-    value: "STUDY" | "DONE" | "REVIEW" | null,
-  ) => {
+  const handleStatusSelectChange = (value: RecordStatus | null) => {
     if (!value) return;
-    setParams((prev) => ({
-      ...prev,
+    setSearchParams((previousParams) => ({
+      ...previousParams,
       status: value,
     }));
   };
   const handleSortSelectChange = (value: "studyDate" | "studyTime" | null) => {
     if (!value) return;
-    setParams((prev) => ({
-      ...prev,
+    setSearchParams((previousParams) => ({
+      ...previousParams,
       sort: value,
     }));
   };
@@ -75,7 +73,6 @@ const RecordListPage = () => {
   return (
     <div className="flex flex-col p-4">
       <h2 className="text-xl font-bold py-4">学習記録一覧</h2>
-      {/* <Button onClick={handleClick}>押す</Button> */}
       <div className="flex flex-wrap gap-2 my-4">
         <InputGroup className="max-w-xs">
           <InputGroupInput
@@ -148,7 +145,7 @@ const RecordListPage = () => {
         {isError && <p className="text-red-500">{error.message}</p>}
         {records?.length === 0 && <div>データなし</div>}
         {records?.map((record) => (
-          <RecordCard key={record.id} record={record} isEdit={true} />
+          <RecordCard key={record.id} record={record} showActions />
         ))}
       </div>
     </div>

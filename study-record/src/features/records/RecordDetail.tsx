@@ -11,7 +11,9 @@ const RecordDetailPage = () => {
       {isPending && <p>読み込み中...</p>}
       {isError && <p className="text-red-500">{error.message}</p>}
       <h2>{record?.title}の詳細</h2>
-      {record && <RecordCard record={record} isEdit={true} isClick={true} />}
+      {record && (
+        <RecordCard record={record} showActions isNavigable={false} />
+      )}
     </div>
   );
 };

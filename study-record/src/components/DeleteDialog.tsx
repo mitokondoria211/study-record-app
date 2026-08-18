@@ -24,6 +24,7 @@ const DeleteDialog = ({ onDelete }: DeleteDialogProps) => {
           <Button
             variant="destructive"
             size="icon"
+            aria-label="学習記録を削除"
             onClick={(e) => {
               e.stopPropagation();
             }}
