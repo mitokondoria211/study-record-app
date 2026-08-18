@@ -26,6 +26,23 @@ export const categoryItems = categoryValues.map((value) => ({
   label: categoryLabels[value],
 }));
 
+export const statusValues = ["STUDY", "DONE", "REVIEW"] as const;
+
+export const statusSchema = z.enum(statusValues);
+
+export type RecordStatus = z.infer<typeof statusSchema>;
+
+export const recordStatusLabels: Record<RecordStatus, string> = {
+  STUDY: "勉強中",
+  DONE: "完了",
+  REVIEW: "復習",
+};
+
+export const statusItems = statusValues.map((value) => ({
+  value,
+  label: recordStatusLabels[value],
+}));
+
 export const recordSchema = z.object({
   title: z
     .string()
@@ -48,7 +65,7 @@ export const recordSchema = z.object({
 
   memo: z.string().max(500, "メモは500字以内にしてください"),
 
-  status: z.enum(["STUDY", "DONE", "REVIEW"]),
+  status: statusSchema,
 });
 
 export type RecordInput = z.infer<typeof recordSchema>;

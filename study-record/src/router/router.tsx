@@ -1,11 +1,11 @@
 import { createBrowserRouter } from "react-router-dom";
-import RecordPage from "../features/records/RecordPage";
+import RecordCreatePage from "../features/records/RecordCreatePage";
 import Dashboard from "../features/home/Dashboard";
 import HomePage from "../features/home/HomePage";
 import RootLayout from "../components/layout/RootLayout";
 import RecordListPage from "../features/records/RecordListPage";
 import RecordDetailPage from "../features/records/RecordDetail";
-import RecordUpdatePage from "../features/records/RecordUpdate";
+import RecordEditPage from "../features/records/RecordEditPage";
 
 // /records
 // /records/new
@@ -26,7 +26,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/records/new",
-        element: <RecordPage />,
+        element: <RecordCreatePage />,
       },
       {
         path: "/records/:recordId",
@@ -34,7 +34,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/records/:recordId/edit",
-        element: <RecordUpdatePage />,
+        element: <RecordEditPage />,
       },
       {
         path: "/dashboard",
