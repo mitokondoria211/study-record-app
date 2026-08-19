@@ -1,87 +1,54 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../../components/ui/card";
-import { Label } from "../../components/ui/label";
-import { useDetailRecord, useUpdateRecord } from "./hooks/useRecord";
 import { useParams } from "react-router";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  categoryItems,
-  recordSchema,
-  type RecordInput,
-} from "../../lib/validations/record";
-import { Controller, useForm } from "react-hook-form";
+import RecordForm from "../../components/record/RecordForm";
+import type { RecordInput } from "../../lib/validations/record";
+import { useDetailRecord, useUpdateRecord } from "./hooks/useRecord";
 import { toast } from "sonner";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/select";
-import { Textarea } from "../../components/ui/textarea";
-import { Input } from "../../components/ui/input";
-import { Button } from "../../components/ui/button";
+
 const RecordUpdatePage = () => {
   const { recordId } = useParams();
   const { data: record, isPending, isError, error } = useDetailRecord(recordId);
-
-  console.log(record);
-
-  const {
-    control,
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<RecordInput>({
-    resolver: zodResolver(recordSchema),
-    values:
-      record ?
-        {
-          title: record.title,
-          category: record.category,
-          studyTime: record.studyTime,
-          studyDate: record.studyDate,
-          understanding: record.understanding,
-          status: record.status,
-          memo: record.memo,
-        }
-      : {
-          title: "",
-          category: "java",
-          studyTime: 0,
-          studyDate: "",
-          understanding: 1,
-          status: "STUDY",
-          memo: "",
-        },
-  });
-
   const updateMutation = useUpdateRecord();
+  if (!record) return <div>記録が見つかりません</div>;
+  const initialValues: RecordInput = {
+    title: record.title,
+    category: record.category,
+    studyTime: record.studyTime,
+    studyDate: record.studyDate,
+    understanding: record.understanding,
+    status: record.status,
+    memo: record.memo,
+  };
+  // const {
+  //   control,
+  //   register,
+  //   handleSubmit,
+  //   reset,
+  //   formState: { errors },
+  // } = useForm<RecordInput>({
+  //   resolver: zodResolver(recordSchema),
+  //   values:
+  //     record ?
+  //       {
+  //         title: record.title,
+  //         category: record.category,
+  //         studyTime: record.studyTime,
+  //         studyDate: record.studyDate,
+  //         understanding: record.understanding,
+  //         status: record.status,
+  //         memo: record.memo,
+  //       }
+  //     : {
+  //         title: "",
+  //         category: "java",
+  //         studyTime: 0,
+  //         studyDate: "",
+  //         understanding: 1,
+  //         status: "STUDY",
+  //         memo: "",
+  //       },
+  // });
 
   if (!recordId) return <p>IDがありません</p>;
-
-  const items = [
-    { label: "理解度を入力してください", value: null },
-    { label: "1", value: 1 },
-    { label: "2", value: 2 },
-    { label: "3", value: 3 },
-    { label: "4", value: 4 },
-    { label: "5", value: 5 },
-  ];
-  const statusItems = [
-    { label: "ステータスを入力してください", value: null },
-    { label: "勉強中", value: "STUDY" },
-    { label: "完了", value: "DONE" },
-    { label: "復習", value: "REVIEW" },
-  ];
 
   const onSubmit = async (data: RecordInput) => {
     updateMutation.mutate(
@@ -89,7 +56,6 @@ const RecordUpdatePage = () => {
       {
         onSuccess: () => {
           toast.success("更新に成功しました");
-          reset();
         },
 
         onError: () => toast.error("更新に失敗しました"),
@@ -97,11 +63,16 @@ const RecordUpdatePage = () => {
     );
   };
   return (
-    <div>
-      <div className="flex justify-center mt-4">
-        {isPending && <p>読み込み中...</p>}
-        {isError && <p className="text-red-500">{error.message}</p>}
-        <Card className="w-full max-w-sm">
+    <div className="flex justify-center mt-4">
+      {isPending && <p>読み込み中...</p>}
+      {isError && <p className="text-red-500">{error.message}</p>}
+      <RecordForm
+        title="編集"
+        initialValues={initialValues}
+        onSubmit={onSubmit}
+        submitLabel="更新"
+      />
+      {/* <Card className="w-full max-w-sm">
           <form onSubmit={handleSubmit(onSubmit)}>
             <CardHeader className="pb-4">
               <CardTitle>学習アプリ・編集</CardTitle>
@@ -296,8 +267,7 @@ const RecordUpdatePage = () => {
               </Button>
             </CardFooter>
           </form>
-        </Card>
-      </div>
+        </Card> */}
     </div>
   );
 };
