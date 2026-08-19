@@ -2,7 +2,7 @@ import { toast } from "sonner";
 import { useCreateRecord } from "./hooks/useRecord";
 import RecordForm from "../../components/record/RecordForm";
 import type { RecordInput } from "../../lib/validations/record";
-const RecordPage = () => {
+const RecordCreatePage = () => {
   const createMutation = useCreateRecord();
 
   const onSubmit = async (data: RecordInput) => {
@@ -24,4 +24,4 @@ const RecordPage = () => {
   );
 };
 
-export default RecordPage;
+export default RecordCreatePage;

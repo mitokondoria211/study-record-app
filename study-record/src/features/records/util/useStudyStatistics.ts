@@ -2,13 +2,16 @@ import type { Category } from "../../../lib/validations/record";
 import type { StudyRecord } from "../../../types/record";
 
 //直近1カ月の学習時間の合計を計算する関数
-export const calculateTotalMinutes = (records: StudyRecord[]) => {
+export const calculateCurrentMonthTotalMinutes = (
+  records: StudyRecord[],
+  currentDate = new Date(),
+) => {
   const total = records
     .filter((record) => {
       const date = new Date(record.studyDate);
       return (
-        date.getFullYear() === new Date().getFullYear() &&
-        date.getMonth() === new Date().getMonth()
+        date.getFullYear() === currentDate.getFullYear() &&
+        date.getMonth() === currentDate.getMonth()
       );
     })
     .map((record) => record.studyTime)
@@ -44,8 +47,8 @@ export const calculateCategoryTotals = (records: StudyRecord[]) => {
   return categories;
 };
 
-export const useStudyStatistics = (records: StudyRecord[]) => {
-  const totalMinutes = calculateTotalMinutes(records);
+export const StudyStatistics = (records: StudyRecord[]) => {
+  const totalMinutes = calculateCurrentMonthTotalMinutes(records);
   const averageUnderstanding = calculateAverageUnderstanding(records);
   const categoryTotals = calculateCategoryTotals(records);
 

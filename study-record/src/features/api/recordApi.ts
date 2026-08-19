@@ -1,8 +1,10 @@
 import type { RecordInput } from "../../lib/validations/record";
 import type { StudyRecord, RecordSearchParams } from "../../types/record";
 
+const RECORD_API_URL = "http://localhost:3000/records";
+
 export const findAll = async (): Promise<StudyRecord[]> => {
-  const response = await fetch("http://localhost:3000/records");
+  const response = await fetch(RECORD_API_URL);
 
   if (!response.ok) {
     throw new Error("学習記録の取得に失敗しました");
@@ -10,8 +12,7 @@ export const findAll = async (): Promise<StudyRecord[]> => {
   const data: StudyRecord[] = await response.json();
   return data;
 };
-
-export const search = async ({
+export const searchRecords = async ({
   title,
   category,
   status,
@@ -33,9 +34,7 @@ export const search = async ({
   params.set("_sort", sort);
   params.set("_order", order ?? "asc");
 
-  const response = await fetch(
-    `http://localhost:3000/records?${params.toString()}`,
-  );
+  const response = await fetch(`${RECORD_API_URL}?${params.toString()}`);
 
   if (!response.ok) {
     throw new Error("学習記録の取得に失敗しました");
@@ -44,8 +43,8 @@ export const search = async ({
   return response.json();
 };
 
-export const findById = async (id: string): Promise<StudyRecord> => {
-  const response = await fetch("http://localhost:3000/records/" + id);
+export const getRecordById = async (id: string): Promise<StudyRecord> => {
+  const response = await fetch(`${RECORD_API_URL}/${id}`);
 
   if (!response.ok) {
     throw new Error("学習記録の取得に失敗しました");
@@ -54,8 +53,10 @@ export const findById = async (id: string): Promise<StudyRecord> => {
   return data;
 };
 
-export const create = async (request: RecordInput): Promise<StudyRecord> => {
-  const response = await fetch("http://localhost:3000/records", {
+export const createRecord = async (
+  request: RecordInput,
+): Promise<StudyRecord> => {
+  const response = await fetch(RECORD_API_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -71,11 +72,11 @@ export const create = async (request: RecordInput): Promise<StudyRecord> => {
   return data;
 };
 
-export const update = async (
+export const updateRecord = async (
   id: string,
   request: RecordInput,
 ): Promise<StudyRecord> => {
-  const response = await fetch("http://localhost:3000/records/" + id, {
+  const response = await fetch(`${RECORD_API_URL}/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -91,8 +92,8 @@ export const update = async (
   return data;
 };
 
-export const deleteById = async (id: string): Promise<void> => {
-  const response = await fetch("http://localhost:3000/records/" + id, {
+export const deleteRecord = async (id: string): Promise<void> => {
+  const response = await fetch(`${RECORD_API_URL}/${id}`, {
     method: "DELETE",
   });
 

@@ -36,21 +36,23 @@ const sortItems = [
 const RecordListPage = () => {
   const [title, setTitle] = useState("");
   const debouncedTitle = useDebounce(title, 500);
-  const [params, setParams] = useState<RecordSearchParams>({ title: "" });
+  const [searchParams, setSearchParams] = useState<RecordSearchParams>({
+    title: "",
+  });
 
   const {
     data: records,
     isPending,
     isError,
     error,
-  } = useRecords({ ...params, title: debouncedTitle });
+  } = useRecords({ ...searchParams, title: debouncedTitle });
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value);
   };
 
   const handleCategorySelectChange = (value: Category | null) => {
     if (!value) return;
-    setParams((prev) => ({
+    setSearchParams((prev) => ({
       ...prev,
       category: value,
     }));
@@ -59,14 +61,14 @@ const RecordListPage = () => {
     value: "STUDY" | "DONE" | "REVIEW" | null,
   ) => {
     if (!value) return;
-    setParams((prev) => ({
+    setSearchParams((prev) => ({
       ...prev,
       status: value,
     }));
   };
   const handleSortSelectChange = (value: "studyDate" | "studyTime" | null) => {
     if (!value) return;
-    setParams((prev) => ({
+    setSearchParams((prev) => ({
       ...prev,
       sort: value,
     }));

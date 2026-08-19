@@ -3,8 +3,8 @@ import type { StudyRecord } from "../../../types/record";
 import {
   calculateAverageUnderstanding,
   calculateCategoryTotals,
-  calculateTotalMinutes,
-} from "./useStudyStatistics";
+  calculateCurrentMonthTotalMinutes,
+} from "../util/useStudyStatistics";
 
 describe("calculateAverageUnderstanding", () => {
   test("理解度の平均を計算できる", () => {
@@ -67,7 +67,7 @@ describe("calculateTotalMinutes", () => {
       },
     ];
 
-    const result = calculateTotalMinutes(records);
+    const result = calculateCurrentMonthTotalMinutes(records);
 
     expect(result).toBe(90);
   });
@@ -95,7 +95,7 @@ describe("calculateTotalMinutes", () => {
       },
     ];
 
-    const result = calculateTotalMinutes(records);
+    const result = calculateCurrentMonthTotalMinutes(records);
 
     expect(result).toBe(30);
   });
@@ -123,7 +123,7 @@ describe("calculateTotalMinutes", () => {
       },
     ];
 
-    const result = calculateTotalMinutes(records);
+    const result = calculateCurrentMonthTotalMinutes(records);
 
     expect(result).toBe(30);
   });

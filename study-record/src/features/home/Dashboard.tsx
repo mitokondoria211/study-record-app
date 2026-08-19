@@ -1,12 +1,12 @@
 import RecordCard from "../../components/record/RecordCard";
 import { categoryLabels, type Category } from "../../lib/validations/record";
 import { useRecords } from "../records/hooks/useRecord";
-import { useStudyStatistics } from "../records/hooks/useStudyStatistics";
+import { StudyStatistics } from "../records/util/useStudyStatistics";
 
 const Dashboard = () => {
   const { data: records, isPending, isError, error } = useRecords({});
 
-  const statistic = useStudyStatistics(records ?? []);
+  const statistic = StudyStatistics(records ?? []);
 
   const topStudyCategory = (categories: Record<string, number> | null) => {
     if (!categories) return null;
