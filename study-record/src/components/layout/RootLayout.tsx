@@ -6,7 +6,7 @@ const RootLayout = () => {
   return (
     <div className="min-h-dvh">
       <Header />
-      <main>
+      <main className="p-4">
         <Outlet />
       </main>
       <Toaster position="top-center" richColors />

@@ -1,5 +1,4 @@
-import type { Category } from "../../../lib/validations/record";
-import type { StudyRecord } from "../../../types/record";
+import type { Category, StudyRecord } from "../../../lib/validations/record";
 
 //直近1カ月の学習時間の合計を計算する関数
 export const calculateCurrentMonthTotalMinutes = (
@@ -35,14 +34,16 @@ export const calculateAverageUnderstanding = (
 };
 
 //学習記録のカテゴリーごとの合計を計算する関数
-export const calculateCategoryTotals = (records: StudyRecord[]) => {
-  if (records.length === 0) return null;
-  const categories: Record<string, number> = records.reduce(
+export const calculateCategoryTotals = (
+  records: StudyRecord[],
+): Partial<Record<Category, number>> => {
+  if (records.length === 0) return {};
+  const categories = records.reduce<Partial<Record<Category, number>>>(
     (acc, record) => {
       acc[record.category] = (acc[record.category] ?? 0) + record.studyTime;
       return acc;
     },
-    {} as Partial<Record<Category, number>>,
+    {},
   );
   return categories;
 };

@@ -1,10 +1,11 @@
 import { describe, expect, test } from "vitest";
-import type { StudyRecord } from "../../../types/record";
+
 import {
   calculateAverageUnderstanding,
   calculateCategoryTotals,
   calculateCurrentMonthTotalMinutes,
-} from "../util/useStudyStatistics";
+} from "./useStudyStatistics";
+import type { StudyRecord } from "../../../lib/validations/record";
 
 describe("calculateAverageUnderstanding", () => {
   test("理解度の平均を計算できる", () => {
@@ -67,7 +68,10 @@ describe("calculateTotalMinutes", () => {
       },
     ];
 
-    const result = calculateCurrentMonthTotalMinutes(records);
+    const result = calculateCurrentMonthTotalMinutes(
+      records,
+      new Date(2026, 7, 15),
+    );
 
     expect(result).toBe(90);
   });
@@ -95,7 +99,10 @@ describe("calculateTotalMinutes", () => {
       },
     ];
 
-    const result = calculateCurrentMonthTotalMinutes(records);
+    const result = calculateCurrentMonthTotalMinutes(
+      records,
+      new Date(2026, 7, 15),
+    );
 
     expect(result).toBe(30);
   });
@@ -123,7 +130,10 @@ describe("calculateTotalMinutes", () => {
       },
     ];
 
-    const result = calculateCurrentMonthTotalMinutes(records);
+    const result = calculateCurrentMonthTotalMinutes(
+      records,
+      new Date(2026, 7, 15),
+    );
 
     expect(result).toBe(30);
   });

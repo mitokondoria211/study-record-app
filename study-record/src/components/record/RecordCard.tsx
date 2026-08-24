@@ -1,8 +1,5 @@
 import { PencilIcon } from "lucide-react";
-import {
-  recordStatusLabels,
-  type StudyRecord as StudyRecord,
-} from "../../types/record";
+import { recordStatusLabels } from "../../types/record";
 import { Button } from "../ui/button";
 import {
   Card,
@@ -13,11 +10,11 @@ import {
   CardTitle,
 } from "../ui/card";
 
-import { categoryLabels } from "../../lib/validations/record";
+import { categoryLabels, type StudyRecord } from "../../lib/validations/record";
 import { useNavigate } from "react-router";
 import DeleteDialog from "../DeleteDialog";
 import { toast } from "sonner";
-import { useDeleteRecord } from "../../features/records/hooks/useRecord";
+import { useDeleteRecord } from "../../features/record/hooks/useRecord";
 
 type RecordCardProps = {
   record: StudyRecord;
@@ -54,12 +51,20 @@ const RecordCard = ({ record, isEdit, isClick = true }: RecordCardProps) => {
               <Button
                 variant="outline"
                 size="icon"
+                aria-label={`${record.title}を編集`}
                 onClick={(e) => {
                   e.stopPropagation();
                   navigate(`/records/${record.id}/edit`);
                 }}
+                onKeyDown={(e) => {
+                  console.log(e.key, e.altKey);
+                  if (e.key === "Enter" && e.altKey) {
+                    console.log("Alt + Enter");
+                    navigate(`/records/${record.id}/edit`);
+                  }
+                }}
               >
-                <PencilIcon />
+                <PencilIcon aria-hidden="true" />
               </Button>
               <DeleteDialog onDelete={handleDelete} />
             </>

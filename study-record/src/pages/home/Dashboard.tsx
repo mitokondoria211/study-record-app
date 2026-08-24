@@ -1,15 +1,14 @@
 import RecordCard from "../../components/record/RecordCard";
 import { categoryLabels, type Category } from "../../lib/validations/record";
-import { useRecords } from "../records/hooks/useRecord";
-import { StudyStatistics } from "../records/util/useStudyStatistics";
+import { useRecords } from "../../features/record/hooks/useRecord";
+import { StudyStatistics } from "../../features/record/util/useStudyStatistics";
 
 const Dashboard = () => {
   const { data: records, isPending, isError, error } = useRecords({});
 
   const statistic = StudyStatistics(records ?? []);
 
-  const topStudyCategory = (categories: Record<string, number> | null) => {
-    if (!categories) return null;
+  const topStudyCategory = (categories: Record<string, number>) => {
     const entries = Object.entries(categories) as [Category, number][];
     if (entries.length === 0) return null;
 
@@ -40,17 +39,19 @@ const Dashboard = () => {
               今月の合計学習時間:{statistic.totalMinutes}分
             </h2>
             <h2 className="border rounded-2xl p-4">
-              平均理解度:{statistic.averageUnderstanding?.toFixed(2)}
+              平均理解度:{statistic.averageUnderstanding?.toFixed(2) ?? "—"}
             </h2>
             <h2 className="border rounded-2xl p-4">
               最も勉強しているカテゴリー:
-              {topCategory ? categoryLabels[topCategory.category] : "エラー"}
+              {topCategory !== null ?
+                categoryLabels[topCategory.category]
+              : "記録なし"}
             </h2>
           </div>
 
           <h2>カテゴリー別の学習時間</h2>
           <div className="flex gap-2 ">
-            {statistic.categoryTotals ?
+            {Object.entries(statistic.categoryTotals).length !== 0 ?
               (
                 Object.entries(statistic.categoryTotals) as [Category, number][]
               ).map(([category, time]) => (
@@ -63,6 +64,7 @@ const Dashboard = () => {
 
           <h2>最近の学習記録3件</h2>
           <div className="flex gap-4">
+            {records.length === 0 && "まだありません"}
             {recent3StudyRecord()?.map((record) => (
               <RecordCard key={record.id} record={record} isEdit={false} />
             ))}

@@ -1,4 +1,4 @@
-import { useRecords } from "./hooks/useRecord";
+import { useRecords } from "../../features/record/hooks/useRecord";
 import RecordCard from "../../components/record/RecordCard";
 import {
   InputGroup,
@@ -8,7 +8,7 @@ import {
 import { Search } from "lucide-react";
 import React, { useState } from "react";
 import type { RecordSearchParams } from "../../types/record";
-import { useDebounce } from "../hooks/useDebounce";
+import { useDebounce } from "../../features/hooks/useDebounce";
 import {
   Select,
   SelectContent,
@@ -18,15 +18,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/select";
-import { categoryItems, type Category } from "../../lib/validations/record";
+import {
+  categoryItems,
+  recordStatusItems,
+  type Category,
+} from "../../lib/validations/record";
 import { Label } from "../../components/ui/label";
+const categoryStatusItem = [
+  { label: "全て", value: "ALL" },
+  ...categoryItems,
+] as const;
 
-const statusItems = [
-  // { label: "ステータスを入力してください", value: null },
-  { label: "勉強中", value: "STUDY" },
-  { label: "完了", value: "DONE" },
-  { label: "復習", value: "REVIEW" },
-];
+const statusItems = [{ label: "全て", value: null }, ...recordStatusItems];
 const sortItems = [
   // { label: "ステータスを入力してください", value: null },
   { label: "学習日でソート", value: "studyDate" },
@@ -50,22 +53,23 @@ const RecordListPage = () => {
     setTitle(e.target.value);
   };
 
-  const handleCategorySelectChange = (value: Category | null) => {
-    if (!value) return;
+  const handleCategorySelectChange = (value: Category | "ALL" | null) => {
     setSearchParams((prev) => ({
       ...prev,
-      category: value,
+      category: value === "ALL" || value === null ? undefined : value,
+      status: value === "ALL" || value === null ? undefined : prev.status,
     }));
   };
+
   const handleStatusSelectChange = (
-    value: "STUDY" | "DONE" | "REVIEW" | null,
+    value: "STUDY" | "DONE" | "REVIEW" | "ALL" | null,
   ) => {
-    if (!value) return;
     setSearchParams((prev) => ({
       ...prev,
-      status: value,
+      status: value === "ALL" || value === null ? undefined : value,
     }));
   };
+
   const handleSortSelectChange = (value: "studyDate" | "studyTime" | null) => {
     if (!value) return;
     setSearchParams((prev) => ({
@@ -75,10 +79,10 @@ const RecordListPage = () => {
   };
 
   return (
-    <div className="flex flex-col p-4">
-      <h2 className="text-xl font-bold py-4">学習記録一覧</h2>
+    <div className="flex flex-col">
+      <h2 className="text-xl font-bold">学習記録一覧</h2>
       {/* <Button onClick={handleClick}>押す</Button> */}
-      <div className="flex flex-wrap gap-2 my-4">
+      <div className="flex flex-wrap gap-2 my-6">
         <InputGroup className="max-w-xs">
           <InputGroupInput
             placeholder="タイトル検索..."
@@ -94,8 +98,9 @@ const RecordListPage = () => {
 
         <Label>カテゴリー</Label>
         <Select
-          items={categoryItems}
+          items={categoryStatusItem}
           onValueChange={handleCategorySelectChange}
+          defaultValue={categoryStatusItem[0].value}
         >
           <SelectTrigger className="w-full max-w-48">
             <SelectValue />
@@ -103,7 +108,7 @@ const RecordListPage = () => {
           <SelectContent>
             <SelectGroup>
               <SelectLabel>カテゴリー</SelectLabel>
-              {categoryItems.map((item) => (
+              {categoryStatusItem.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
                   {item.label}
                 </SelectItem>

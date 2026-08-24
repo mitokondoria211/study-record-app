@@ -1,17 +1,18 @@
 import { toast } from "sonner";
-import { useCreateRecord } from "./hooks/useRecord";
+import { useCreateRecord } from "../../features/record/hooks/useRecord";
 import RecordForm from "../../components/record/RecordForm";
 import type { RecordInput } from "../../lib/validations/record";
 const RecordCreatePage = () => {
   const createMutation = useCreateRecord();
 
   const onSubmit = async (data: RecordInput) => {
-    createMutation.mutate(data, {
+    await createMutation.mutateAsync(data, {
       onSuccess: () => {
         toast.success("登録に成功しました");
       },
-      onError: () => {
+      onError: (error) => {
         toast.error("登録に失敗しました");
+        throw error;
       },
     });
   };

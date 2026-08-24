@@ -1,17 +1,8 @@
-import type { RecordInput } from "../../lib/validations/record";
-import type { StudyRecord, RecordSearchParams } from "../../types/record";
+import type { RecordInput, StudyRecord } from "../../lib/validations/record";
+import type { RecordSearchParams } from "../../types/record";
 
-const RECORD_API_URL = "http://localhost:3000/records";
+const VITE_API_BASE_URL = "http://localhost:3000/records";
 
-export const findAll = async (): Promise<StudyRecord[]> => {
-  const response = await fetch(RECORD_API_URL);
-
-  if (!response.ok) {
-    throw new Error("学習記録の取得に失敗しました");
-  }
-  const data: StudyRecord[] = await response.json();
-  return data;
-};
 export const searchRecords = async ({
   title,
   category,
@@ -32,9 +23,9 @@ export const searchRecords = async ({
   }
 
   params.set("_sort", sort);
-  params.set("_order", order ?? "asc");
+  params.set("order", order ?? "asc");
 
-  const response = await fetch(`${RECORD_API_URL}?${params.toString()}`);
+  const response = await fetch(`${VITE_API_BASE_URL}?${params.toString()}`);
 
   if (!response.ok) {
     throw new Error("学習記録の取得に失敗しました");
@@ -44,7 +35,7 @@ export const searchRecords = async ({
 };
 
 export const getRecordById = async (id: string): Promise<StudyRecord> => {
-  const response = await fetch(`${RECORD_API_URL}/${id}`);
+  const response = await fetch(`${VITE_API_BASE_URL}/${id}`);
 
   if (!response.ok) {
     throw new Error("学習記録の取得に失敗しました");
@@ -56,7 +47,7 @@ export const getRecordById = async (id: string): Promise<StudyRecord> => {
 export const createRecord = async (
   request: RecordInput,
 ): Promise<StudyRecord> => {
-  const response = await fetch(RECORD_API_URL, {
+  const response = await fetch(VITE_API_BASE_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -76,7 +67,7 @@ export const updateRecord = async (
   id: string,
   request: RecordInput,
 ): Promise<StudyRecord> => {
-  const response = await fetch(`${RECORD_API_URL}/${id}`, {
+  const response = await fetch(`${VITE_API_BASE_URL}/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -93,7 +84,7 @@ export const updateRecord = async (
 };
 
 export const deleteRecord = async (id: string): Promise<void> => {
-  const response = await fetch(`${RECORD_API_URL}/${id}`, {
+  const response = await fetch(`${VITE_API_BASE_URL}/${id}`, {
     method: "DELETE",
   });
 

@@ -28,7 +28,7 @@ const DeleteDialog = ({ onDelete }: DeleteDialogProps) => {
               e.stopPropagation();
             }}
           >
-            <Trash2 />
+            <Trash2 aria-hidden="true" />
           </Button>
         }
       ></AlertDialogTrigger>

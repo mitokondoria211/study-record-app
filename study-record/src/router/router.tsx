@@ -1,11 +1,12 @@
 import { createBrowserRouter } from "react-router-dom";
-import RecordCreatePage from "../features/records/RecordCreatePage";
-import Dashboard from "../features/home/Dashboard";
-import HomePage from "../features/home/HomePage";
+import RecordCreatePage from "../pages/records/RecordCreatePage";
+import Dashboard from "../pages/home/Dashboard";
+import HomePage from "../pages/home/HomePage";
 import RootLayout from "../components/layout/RootLayout";
-import RecordListPage from "../features/records/RecordListPage";
-import RecordDetailPage from "../features/records/RecordDetail";
-import RecordUpdatePage from "../features/records/RecordUpdate";
+import RecordListPage from "../pages/records/RecordListPage";
+import RecordDetailPage from "../pages/records/RecordDetail";
+import RecordUpdatePage from "../pages/records/RecordUpdate";
+import NotFound from "../pages/NotFound";
 
 // /records
 // /records/new
@@ -39,6 +40,10 @@ export const router = createBrowserRouter([
       {
         path: "/dashboard",
         element: <Dashboard />,
+      },
+      {
+        path: "*",
+        element: <NotFound />,
       },
     ],
   },
