@@ -66,7 +66,10 @@ const RecordCard = ({ record, isEdit, isClick = true }: RecordCardProps) => {
               >
                 <PencilIcon aria-hidden="true" />
               </Button>
-              <DeleteDialog onDelete={handleDelete} />
+              <DeleteDialog
+                aria-label={`${record.title}を削除`}
+                onDelete={handleDelete}
+              />
             </>
           )}
         </CardAction>

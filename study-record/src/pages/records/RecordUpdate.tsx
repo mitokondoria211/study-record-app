@@ -44,8 +44,6 @@ const RecordUpdatePage = () => {
   };
   return (
     <div className="flex justify-center mt-4">
-      {isPending && <p>読み込み中...</p>}
-
       <RecordForm
         title="編集"
         initialValues={initialValues}
